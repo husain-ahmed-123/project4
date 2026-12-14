@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from .models import Order_item,Cart_item,Cart,Order,Product
-from .forms import ProductForm
+from .forms import ProductForm,OrderForm
 
 
 def home(request):
@@ -61,10 +61,29 @@ class ProductDeleteView(DeleteView):
     success_url = '/product/'
     pk_url_kwarg = 'product_id'
 
+class OrderCreateView(CreateView):
+    model = Order
+    template_name = 'order_form.html'
+    form_class = OrderForm
+    success_url = '/order'
 
+class OrderUpdateView(UpdateView):
+    model = Product
+    template_name = 'order_form.html'
+    form_class = OrderForm
+    success_url = '/order/'
+    pk_url_kwarg = 'order_id'
 
+class OrderListView(ListView):
+    model = Order
+    template_name = 'order_form.html'
+    context_object_name = 'order'
+    queryset = Order.objects.filter(in_print = True)
 
+class OrderDeleteView(DeleteView):
+    model = Order
+    success_url = '/order/'
+    pk_url_kwarg = 'order_id'
 
-    
 
 

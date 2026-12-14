@@ -6,7 +6,7 @@ class ProductForm(forms.ModelForm):
         model=Product
         fields=['name','description','price','category','image','stock']
 
-# class BookForm(forms.ModelForm):
-#     class Meta:
-#         model = Book
-#         fields = ['title','published_year','in_print','author']
+class OrderForm(forms.ModelForm):
+    class Meta:
+        model = Order
+        fields = ['order_date','total_price','status','user']

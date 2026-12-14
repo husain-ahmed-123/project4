@@ -23,7 +23,7 @@ class Cart_item(models.Model):
     quantity = models.IntegerField()
     cart = models.ForeignKey(Cart, on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    
+
 class Order_item(models.Model):
     quantity = models.IntegerField()
     unit_price = models.IntegerField()
