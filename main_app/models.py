@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth import get_user_model
 
 class Product(models.Model):
     name = models.CharField(max_length=80,null=True)
@@ -9,19 +10,22 @@ class Product(models.Model):
     stock = models.IntegerField()
 
 class Order(models.Model):
-    user_id = models.AutoField(primary_key=True)
     order_date = models.DateTimeField(auto_now_add=True)
     total_price = models.IntegerField()
     status = models.CharField(max_length=80,null=True)
+    user = models.ForeignKey(get_user_model(), on_delete=models.CASCADE)
 class Cart(models.Model):
-    user_id = models.AutoField(primary_key=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    user = models.OneToOneField(get_user_model(), on_delete=models.CASCADE)
 class Cart_item(models.Model):
-    cart_id = models.IntegerField()
-    product_id = models.IntegerField()
     quantity = models.IntegerField()
+    cart = models.ForeignKey(Cart, on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
 class Order_item(models.Model):
-    order_id = models.IntegerField()
-    product_id = models.IntegerField()
     quantity = models.IntegerField()
     unit_price = models.IntegerField()
+    order = models.ForeignKey(Order, on_delete=models.CASCADE)
+    product = models.ForeignKey(Product, on_delete=models.CASCADE)
+
+
+

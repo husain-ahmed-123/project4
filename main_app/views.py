@@ -2,6 +2,8 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
+from .models import Order_item,Cart_item,Cart,Order,Product
+from .forms import ProductForm
 
 
 def home(request):
@@ -27,3 +29,21 @@ def signup(request):
 @login_required
 def dashboard(request):
     return render(request, 'dashboard.html')
+
+
+def homepage(request):
+    return render(request,'homepage.html')
+
+
+from django.views.generic import CreateView,UpdateView
+
+class ProductCreateView(CreateView):
+    model = Product
+    template_name = 'product_form.html'
+    form_class = ProductForm
+    success_url = '/product'
+
+# class ProductupdateView(UpdateView):
+    
+
+
