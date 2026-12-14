@@ -35,7 +35,7 @@ def homepage(request):
     return render(request,'homepage.html')
 
 
-from django.views.generic import CreateView,UpdateView,DeleteView
+from django.views.generic import CreateView,UpdateView,DeleteView,ListView
 
 class ProductCreateView(CreateView):
     model = Product
@@ -49,10 +49,21 @@ class ProductupdateView(UpdateView):
     form_class = ProductForm
     success_url = '/product/'
     pk_url_kwarg = 'product_id'
+
+class ProcductListView(ListView):
+    model = Product
+    template_name = 'product_form.html'
+    context_object_name = 'product'
+    queryset = Product.objects.filter(in_print = True)
+
 class ProductDeleteView(DeleteView):
     model = Product
     success_url = '/product/'
     pk_url_kwarg = 'product_id'
+
+
+
+
 
     
 
