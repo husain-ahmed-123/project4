@@ -22,6 +22,16 @@ urlpatterns = [
     path('cart/int_id/',views.CartListView),
     path('cart/int_id/edit',views.CartUpdateView),
     path('cart/int_id/delete',views.CartDeleteView),
+    path('cart_item/create/',views.Cart_itemCreateView),
+    path('cart_item/int_id/',views.Cart_itemListView),
+    path('cart/int_id/edit',views.Cart_itemUpdateView),
+    path('cart/int_id/delete',views.Cart_itemDeleteView),
+    path('order_item/create/',views.Order_itemCreateView),
+    path('cart_item/int_id/',views.Order_itemListView),
+    path('order_item/int_id/edit',views.Order_itemUpdateView),
+    path('order_item/int_id/delete',views.Order_itemDeleteView),
+
+
 
 
     
