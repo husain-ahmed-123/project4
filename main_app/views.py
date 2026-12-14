@@ -134,3 +134,28 @@ class Cart_itemDeleteView(DeleteView):
     model = Cart_item
     success_url = '/cart_item/'
     pk_url_kwarg = 'cart_item_id'
+
+# Order_item CRUD
+class Order_itemCreateView(CreateView):
+    model = Order_item
+    template_name = 'cart_item_form.html'
+    form_class = Cart_itemFrom
+    success_url = '/order_item'
+
+class Order_itemUpdateView(UpdateView):
+    model = Order_item
+    template_name = 'cart_item_form.html'
+    form_class = Cart_itemFrom
+    success_url = '/order_item/'
+    pk_url_kwarg = 'order_item_id'
+
+class Order_itemListView(ListView):
+    model = Order_item
+    template_name = 'cart_item_form.html'
+    context_object_name = 'order_item'
+    queryset = Cart_item.objects.filter(in_print = True)
+
+class Order_itemDeleteView(DeleteView):
+    model = Cart_itemFrom
+    success_url = '/order_item/'
+    pk_url_kwarg = 'order_item_id'
