@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from .models import Order_item,Cart_item,Cart,Order,Product
-from .forms import ProductForm,OrderForm
+from .forms import ProductForm,OrderForm,CartForm,Cart_itemFrom
 
 
 def home(request):
@@ -36,7 +36,7 @@ def homepage(request):
 
 
 from django.views.generic import CreateView,UpdateView,DeleteView,ListView
-
+# product CRUD
 class ProductCreateView(CreateView):
     model = Product
     template_name = 'product_form.html'
@@ -60,7 +60,7 @@ class ProductDeleteView(DeleteView):
     model = Product
     success_url = '/product/'
     pk_url_kwarg = 'product_id'
-
+# order CRUD
 class OrderCreateView(CreateView):
     model = Order
     template_name = 'order_form.html'
@@ -85,5 +85,52 @@ class OrderDeleteView(DeleteView):
     success_url = '/order/'
     pk_url_kwarg = 'order_id'
 
+# cart CRUD
+class CartCreateView(CreateView):
+    model = Cart
+    template_name = 'cart_form.html'
+    form_class = CartForm
+    success_url = '/cart'
 
+class CartUpdateView(UpdateView):
+    model = Cart
+    template_name = 'cart_form.html'
+    form_class = CartForm
+    success_url = '/cart/'
+    pk_url_kwarg = 'cart_id'
 
+class CartListView(ListView):
+    model = Cart
+    template_name = 'cart_form.html'
+    context_object_name = 'cart'
+    queryset = Cart.objects.filter(in_print = True)
+
+class CartDeleteView(DeleteView):
+    model = Cart
+    success_url = '/cart/'
+    pk_url_kwarg = 'cart_id'
+
+# cart_item CRUD 
+class Cart_itemCreateView(CreateView):
+    model = Cart_item
+    template_name = 'cart_item_form.html'
+    form_class = Cart_itemFrom
+    success_url = '/cart_item'
+
+class Cart_itemUpdateView(UpdateView):
+    model = Cart_item
+    template_name = 'cart_item_form.html'
+    form_class = Cart_itemFrom
+    success_url = '/cart_item/'
+    pk_url_kwarg = 'cart_item_id'
+
+class Cart_itemListView(ListView):
+    model = Cart_item
+    template_name = 'cart_item_form.html'
+    context_object_name = 'cart_item'
+    queryset = Cart_item.objects.filter(in_print = True)
+
+class Cart_itemDeleteView(DeleteView):
+    model = Cart_item
+    success_url = '/cart_item/'
+    pk_url_kwarg = 'cart_item_id'
