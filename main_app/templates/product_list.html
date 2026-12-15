@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>all products</h1>
+{% for one_products in products %}
+<p>name:{{one_products.name}}</p>
+<p>description:{{one_products.description}}</p>
+<p>price:{{one_products.price}}</p>
+<p>category:{{one_products.category}}</p>
+<p>image:{{one_products.image}}</p>
+<p>stock:{{one_products.stock}}</p>
+<a href="/products/{{one_products.id}}">see product details</a>
+{% endfor %}
+{% endblock content %}
+
+  {% comment %} name = models.CharField(max_length=80,null=True)
+    description = models.CharField(max_length=80,null=True)
+    price = models.IntegerField()
+    category = models.CharField(max_length=80,null=True)
+    image = models.ImageField()
+    stock = models.IntegerField() {% endcomment %}

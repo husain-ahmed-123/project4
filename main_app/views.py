@@ -52,13 +52,14 @@ class ProductupdateView(UpdateView):
 
 class ProcductListView(ListView):
     model = Product
-    template_name = 'product_form.html'
-    context_object_name = 'product'
+    template_name = 'product_list.html'
+    context_object_name = 'products'
+
     # queryset = Product.objects.filter(in_print = True)
-    def get_context_data(self, **kwargs):
-        ctx = super().get_context_data(**kwargs)
-        ctx['name'] = 'Zaid'
-        return ctx
+    # def get_context_data(self, **kwargs):
+    #     ctx = super().get_context_data(**kwargs)
+    #     ctx['name'] = 'Zaid'
+    #     return ctx
 
 class ProductDeleteView(DeleteView):
     model = Product
