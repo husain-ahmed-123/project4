@@ -9,12 +9,12 @@ class ProductForm(forms.ModelForm):
 class OrderForm(forms.ModelForm):
     class Meta:
         model = Order
-        fields = ['order_date','total_price','status','user']
+        fields = ['total_price','status','user']
 
 class CartForm(forms.ModelForm):
     class Meta:
         model = Cart
-        fields = ['created_at','user']
+        fields = ['user']
 
 class Cart_itemFrom(forms.ModelForm):
     class Meta:

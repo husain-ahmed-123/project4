@@ -54,7 +54,11 @@ class ProcductListView(ListView):
     model = Product
     template_name = 'product_form.html'
     context_object_name = 'product'
-    queryset = Product.objects.filter(in_print = True)
+    # queryset = Product.objects.filter(in_print = True)
+    def get_context_data(self, **kwargs):
+        ctx = super().get_context_data(**kwargs)
+        ctx['name'] = 'Zaid'
+        return ctx
 
 class ProductDeleteView(DeleteView):
     model = Product
@@ -78,7 +82,7 @@ class OrderListView(ListView):
     model = Order
     template_name = 'order_form.html'
     context_object_name = 'order'
-    queryset = Order.objects.filter(in_print = True)
+    # queryset = Order.objects.filter(in_print = True)
 
 class OrderDeleteView(DeleteView):
     model = Order
@@ -103,7 +107,7 @@ class CartListView(ListView):
     model = Cart
     template_name = 'cart_form.html'
     context_object_name = 'cart'
-    queryset = Cart.objects.filter(in_print = True)
+    # queryset = Cart.objects.filter(in_print = True)
 
 class CartDeleteView(DeleteView):
     model = Cart
@@ -128,7 +132,7 @@ class Cart_itemListView(ListView):
     model = Cart_item
     template_name = 'cart_item_form.html'
     context_object_name = 'cart_item'
-    queryset = Cart_item.objects.filter(in_print = True)
+    # queryset = Cart_item.objects.filter(in_print = True)
 
 class Cart_itemDeleteView(DeleteView):
     model = Cart_item
@@ -153,7 +157,7 @@ class Order_itemListView(ListView):
     model = Order_item
     template_name = 'cart_item_form.html'
     context_object_name = 'order_item'
-    queryset = Cart_item.objects.filter(in_print = True)
+    # queryset = Cart_item.objects.filter(in_print = True)
 
 class Order_itemDeleteView(DeleteView):
     model = Cart_itemFrom
