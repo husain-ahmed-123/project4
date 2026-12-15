@@ -3,10 +3,10 @@
 {% block content %}
 {% csrf_token %}
 <h1>product details</h1>
-<form method='post'>
+<form method='post' enctype= "multipart/form-data">
     {% csrf_token %}
     {{form.as_p}}
-    <button>{{ form.instance.pk|yesno:"Update,Create" }}create products</button>
+    <button>{{ form.instance.pk|yesno:"Update,Create" }} products</button>
 
 
 </form>

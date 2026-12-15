@@ -35,19 +35,19 @@ def homepage(request):
     return render(request,'homepage.html')
 
 
-from django.views.generic import CreateView,UpdateView,DeleteView,ListView
+from django.views.generic import CreateView,UpdateView,DeleteView,ListView,DetailView
 # product CRUD
 class ProductCreateView(CreateView):
     model = Product
     template_name = 'product_form.html'
     form_class = ProductForm
-    success_url = '/product'
+    success_url = '/products'
 
 class ProductupdateView(UpdateView):
     model = Product
-    template_name = 'product_form.html'
+    template_name = 'product_details.html'
     form_class = ProductForm
-    success_url = '/product/'
+    success_url = '/products/'
     pk_url_kwarg = 'product_id'
 
 class ProcductListView(ListView):
@@ -55,15 +55,15 @@ class ProcductListView(ListView):
     template_name = 'product_list.html'
     context_object_name = 'products'
 
-    # queryset = Product.objects.filter(in_print = True)
-    # def get_context_data(self, **kwargs):
-    #     ctx = super().get_context_data(**kwargs)
-    #     ctx['name'] = 'Zaid'
-    #     return ctx
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = 'product_details.html'
+    context_object_name = 'product'
+
 
 class ProductDeleteView(DeleteView):
     model = Product
-    success_url = '/product/'
+    success_url = '/products/'
     pk_url_kwarg = 'product_id'
 # order CRUD
 class OrderCreateView(CreateView):
@@ -83,7 +83,7 @@ class OrderListView(ListView):
     model = Order
     template_name = 'order_form.html'
     context_object_name = 'order'
-    # queryset = Order.objects.filter(in_print = True)
+
 
 class OrderDeleteView(DeleteView):
     model = Order
@@ -108,7 +108,7 @@ class CartListView(ListView):
     model = Cart
     template_name = 'cart_form.html'
     context_object_name = 'cart'
-    # queryset = Cart.objects.filter(in_print = True)
+
 
 class CartDeleteView(DeleteView):
     model = Cart
@@ -133,7 +133,7 @@ class Cart_itemListView(ListView):
     model = Cart_item
     template_name = 'cart_item_form.html'
     context_object_name = 'cart_item'
-    # queryset = Cart_item.objects.filter(in_print = True)
+    
 
 class Cart_itemDeleteView(DeleteView):
     model = Cart_item
@@ -158,7 +158,7 @@ class Order_itemListView(ListView):
     model = Order_item
     template_name = 'cart_item_form.html'
     context_object_name = 'order_item'
-    # queryset = Cart_item.objects.filter(in_print = True)
+    
 
 class Order_itemDeleteView(DeleteView):
     model = Cart_itemFrom

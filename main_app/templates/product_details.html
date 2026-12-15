@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>product details</h1>
+  <p>name: {{product.name}}
+    description: {{product.description}}
+    price:{{product.price}}
+    category:{{product.category}}
+    image:{{product.image}}
+    stock:{{product.stock}}
+
+</p>
+<a href="/products/{{product.id}}/edit">edit product</a>
+    <form action="/products/{{product.id}}/delete">
+    {% csrf_token %}
+    <button>delete product</button>
+    </form>
+    
+{% endblock content %}
+
+
+
+
+

@@ -6,7 +6,7 @@ class Product(models.Model):
     description = models.CharField(max_length=80,null=True)
     price = models.IntegerField()
     category = models.CharField(max_length=80,null=True)
-    image = models.ImageField()
+    image = models.ImageField(upload_to='profiles/')
     stock = models.IntegerField()
 
 class Order(models.Model):
