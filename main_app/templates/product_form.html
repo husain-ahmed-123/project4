@@ -1,23 +1,11 @@
 {% extends "base.html" %}
 
 {% block content %}
-{% csrf_token %}
-<h1>product details</h1>
-<form method='post' enctype= "multipart/form-data">
+<h1>{{ form.instance.pk|yesno:"Edit,Create" }} product</h1>
+
+<form method="post" enctype="multipart/form-data">
     {% csrf_token %}
-    {{form.as_p}}
-    <button>{{ form.instance.pk|yesno:"Update,Create" }} products</button>
-
-
+    {{ form.as_p }}
+    <button type="submit">{{ form.instance.pk|yesno:"Update,Create" }} product</button>
 </form>
-    <p>name: {{product.name}}
-    description: {{product.description}}
-    price:{{product.price}}
-    category:{{product.category}}
-    image:{{product.image}}
-    stock:{{product.stock}}
-
-</p>
 {% endblock content %}
-
-

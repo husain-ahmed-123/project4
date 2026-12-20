@@ -45,10 +45,10 @@ class ProductCreateView(CreateView):
 
 class ProductupdateView(UpdateView):
     model = Product
-    template_name = 'product_details.html'
+    template_name = 'product_form.html'
     form_class = ProductForm
     success_url = '/products/'
-    pk_url_kwarg = 'product_id'
+    pk_url_kwarg = 'id'
 
 class ProcductListView(ListView):
     model = Product
@@ -59,12 +59,12 @@ class ProductDetailView(DetailView):
     model = Product
     template_name = 'product_details.html'
     context_object_name = 'product'
-
+    pk_url_kwarg = 'id'
 
 class ProductDeleteView(DeleteView):
     model = Product
     success_url = '/products/'
-    pk_url_kwarg = 'product_id'
+    pk_url_kwarg = 'id'
 # order CRUD
 class OrderCreateView(CreateView):
     model = Order
