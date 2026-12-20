@@ -70,19 +70,28 @@ class OrderCreateView(CreateView):
     model = Order
     template_name = 'order_form.html'
     form_class = OrderForm
-    success_url = '/order'
+    success_url = '/order/'
+
 
 class OrderUpdateView(UpdateView):
-    model = Product
+    model = Order
     template_name = 'order_form.html'
     form_class = OrderForm
     success_url = '/order/'
     pk_url_kwarg = 'order_id'
 
+
 class OrderListView(ListView):
     model = Order
-    template_name = 'order_form.html'
+    template_name = 'order_list.html'
+    context_object_name = 'orders'
+
+
+class OrderDetailView(DetailView):
+    model = Order
+    template_name = 'order_details.html'
     context_object_name = 'order'
+    pk_url_kwarg = 'order_id'
 
 
 class OrderDeleteView(DeleteView):
