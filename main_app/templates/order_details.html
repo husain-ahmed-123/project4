@@ -1,0 +1,7 @@
+<h1>Order #{{ order.id }}</h1>
+
+<p>{{ order }}</p>
+
+<a href="{% url 'order_update' order_id=order.id %}">Edit</a>
+<a href="{% url 'order_delete' order_id=order.id %}">Delete</a>
+<a href="{% url 'order_list' %}">Back to orders</a>
