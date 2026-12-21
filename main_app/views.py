@@ -96,6 +96,7 @@ class OrderDetailView(DetailView):
 class OrderDeleteView(DeleteView):
     model = Order
     success_url = '/order/'
+    template_name = 'order_confirm_delete.html' 
     pk_url_kwarg = 'order_id'
 
 # cart CRUD
@@ -103,7 +104,8 @@ class CartCreateView(CreateView):
     model = Cart
     template_name = 'cart_form.html'
     form_class = CartForm
-    success_url = '/cart'
+    success_url = '/cart/'
+
 
 class CartUpdateView(UpdateView):
     model = Cart
@@ -112,17 +114,26 @@ class CartUpdateView(UpdateView):
     success_url = '/cart/'
     pk_url_kwarg = 'cart_id'
 
+
 class CartListView(ListView):
     model = Cart
-    template_name = 'cart_form.html'
+    template_name = 'cart_list.html'
+    context_object_name = 'carts'
+
+
+class CartDetailView(DetailView):
+    model = Cart
+    template_name = 'cart_details.html'
     context_object_name = 'cart'
+    pk_url_kwarg = 'cart_id'
 
 
 class CartDeleteView(DeleteView):
     model = Cart
+    template_name = 'cart_confirm_delete.html'
     success_url = '/cart/'
     pk_url_kwarg = 'cart_id'
-
+    
 # cart_item CRUD 
 class Cart_itemCreateView(CreateView):
     model = Cart_item
