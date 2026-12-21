@@ -1,0 +1,21 @@
+<h1>Orders</h1>
+<a href="{% url 'order_create' %}">+ New order</a>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>ID</th>
+    <th>Actions</th>
+  </tr>
+  {% for order in orders %}
+  <tr>
+    <td>{{ order.id }}</td>
+    <td>
+      <a href="{% url 'order_detail' order_id=order.id %}">View</a>
+      <a href="{% url 'order_update' order_id=order.id %}">Edit</a>
+      <a href="{% url 'order_delete' order_id=order.id %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="2">No orders yet.</td></tr>
+  {% endfor %}
+</table>

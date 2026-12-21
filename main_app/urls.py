@@ -2,10 +2,7 @@
 from django.urls import path
 from . import views
 
-    # path('restaurant/<int:id>/', views.restaurant_details),
-    # path('restaurant/create/',views.restaurant_create),
-    # path('restaurant/<int:id>/edit',views.update_restaurant),
-    # path('restaurant/<int:id>/delete',views.delete_restaurant),
+
 urlpatterns = [
     path('', views.home, name='home'),
     path('signup/', views.signup),

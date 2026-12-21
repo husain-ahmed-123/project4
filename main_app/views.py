@@ -35,8 +35,7 @@ def homepage(request):
     return render(request,'homepage.html')
 
 
-from django.views.generic import CreateView,UpdateView,DeleteView,ListView,DetailView
-# product CRUD
+from django.views.generic import CreateView,UpdateView,DeleteView,ListView,DetailView 
 class ProductCreateView(CreateView):
     model = Product
     template_name = 'product_form.html'
