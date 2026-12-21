@@ -1,22 +1,32 @@
-from .models import Order_item,Cart_item,Cart,Order,Product
 from django import forms
+from .models import Product, Order, Cart, CartItem, OrderItem
+
 
 class ProductForm(forms.ModelForm):
     class Meta:
-        model=Product
-        fields=['name','description','price','category','image','stock']
+        model = Product
+        fields = '__all__'
+
 
 class OrderForm(forms.ModelForm):
     class Meta:
         model = Order
-        fields = ['total_price','status','user']
+        fields = '__all__'
+
 
 class CartForm(forms.ModelForm):
     class Meta:
         model = Cart
-        fields = ['user']
+        fields = '__all__'
 
-class Cart_itemFrom(forms.ModelForm):
+
+class CartItemForm(forms.ModelForm):
     class Meta:
-        model = Cart_item
-        fields = ['quantity','cart','product']
+        model = CartItem
+        fields = '__all__'
+
+
+class OrderItemForm(forms.ModelForm):
+    class Meta:
+        model = OrderItem
+        fields = '__all__'

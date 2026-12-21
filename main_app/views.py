@@ -2,8 +2,8 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
-from .models import Order_item,Cart_item,Cart,Order,Product
-from .forms import ProductForm,OrderForm,CartForm,Cart_itemFrom
+from .models import OrderItem, CartItem, Cart, Order, Product
+from .forms import ProductForm,OrderForm,CartForm,CartItemForm,OrderItemForm
 
 
 def home(request):
@@ -133,53 +133,59 @@ class CartDeleteView(DeleteView):
     template_name = 'cart_confirm_delete.html'
     success_url = '/cart/'
     pk_url_kwarg = 'cart_id'
-    
-# cart_item CRUD 
-class Cart_itemCreateView(CreateView):
-    model = Cart_item
-    template_name = 'cart_item_form.html'
-    form_class = Cart_itemFrom
-    success_url = '/cart_item'
 
-class Cart_itemUpdateView(UpdateView):
-    model = Cart_item
+# cart_item CRUD 
+class CartItemCreateView(CreateView):
+    model = CartItem
     template_name = 'cart_item_form.html'
-    form_class = Cart_itemFrom
+    form_class = CartItemForm
+    success_url = '/cart_item/'
+
+
+class CartItemUpdateView(UpdateView):
+    model = CartItem
+    template_name = 'cart_item_form.html'
+    form_class = CartItemForm
     success_url = '/cart_item/'
     pk_url_kwarg = 'cart_item_id'
 
-class Cart_itemListView(ListView):
-    model = Cart_item
-    template_name = 'cart_item_form.html'
-    context_object_name = 'cart_item'
-    
 
-class Cart_itemDeleteView(DeleteView):
-    model = Cart_item
+class CartItemListView(ListView):
+    model = CartItem
+    template_name = 'cart_item_list.html'
+    context_object_name = 'cart_items'
+
+
+class CartItemDeleteView(DeleteView):
+    model = CartItem
+    template_name = 'cart_item_confirm_delete.html'
     success_url = '/cart_item/'
     pk_url_kwarg = 'cart_item_id'
 
 # Order_item CRUD
-class Order_itemCreateView(CreateView):
-    model = Order_item
-    template_name = 'cart_item_form.html'
-    form_class = Cart_itemFrom
-    success_url = '/order_item'
+class OrderItemCreateView(CreateView):
+    model = OrderItem
+    template_name = 'order_item_form.html'
+    form_class = OrderItemForm
+    success_url = '/order_item/'
 
-class Order_itemUpdateView(UpdateView):
-    model = Order_item
-    template_name = 'cart_item_form.html'
-    form_class = Cart_itemFrom
+
+class OrderItemUpdateView(UpdateView):
+    model = OrderItem
+    template_name = 'order_item_form.html'
+    form_class = OrderItemForm
     success_url = '/order_item/'
     pk_url_kwarg = 'order_item_id'
 
-class Order_itemListView(ListView):
-    model = Order_item
-    template_name = 'cart_item_form.html'
-    context_object_name = 'order_item'
-    
 
-class Order_itemDeleteView(DeleteView):
-    model = Cart_itemFrom
+class OrderItemListView(ListView):
+    model = OrderItem
+    template_name = 'order_item_list.html'
+    context_object_name = 'order_items'
+
+
+class OrderItemDeleteView(DeleteView):
+    model = OrderItem
+    template_name = 'order_item_confirm_delete.html'
     success_url = '/order_item/'
     pk_url_kwarg = 'order_item_id'

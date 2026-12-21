@@ -1,0 +1,21 @@
+<h1>Carts</h1>
+<a href="{% url 'cart_create' %}">+ New cart</a>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>ID</th>
+    <th>Actions</th>
+  </tr>
+  {% for cart in carts %}
+  <tr>
+    <td>{{ cart.id }}</td>
+    <td>
+      <a href="{% url 'cart_detail' cart_id=cart.id %}">View</a>
+      <a href="{% url 'cart_update' cart_id=cart.id %}">Edit</a>
+      <a href="{% url 'cart_delete' cart_id=cart.id %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="2">No carts yet.</td></tr>
+  {% endfor %}
+</table>

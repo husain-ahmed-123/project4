@@ -23,19 +23,15 @@ urlpatterns = [
     path('cart/<int:cart_id>/', views.CartDetailView.as_view(), name='cart_detail'),
     path('cart/<int:cart_id>/update/', views.CartUpdateView.as_view(), name='cart_update'),
     path('cart/<int:cart_id>/delete/', views.CartDeleteView.as_view(), name='cart_delete'),
-    # path('cart_item/create/',views.Cart_itemCreateView.as_view()),
-    # path('cart_item/<int:id>/',views.Cart_itemListView.as_view()),
-    # path('cart/<int:id>/edit',views.Cart_itemUpdateView.as_view()),
-    # path('cart/<int:id>/delete',views.Cart_itemDeleteView.as_view()),
-    # path('order_item/create/',views.Order_itemCreateView.as_view()),
-    # path('cart_item/<int:id>/',views.Order_itemListView.as_view()),
-    # path('order_item/<int:id>/edit',views.Order_itemUpdateView.as_view()),
-    # path('order_item/<int:id>/delete',views.Order_itemDeleteView.as_view()),
+    path('cart_item/', views.CartItemListView.as_view(), name='cart_item_list'),
+    path('cart_item/create/', views.CartItemCreateView.as_view(), name='cart_item_create'),
+    path('cart_item/<int:cart_item_id>/update/', views.CartItemUpdateView.as_view(), name='cart_item_update'),
+    path('cart_item/<int:cart_item_id>/delete/', views.CartItemDeleteView.as_view(), name='cart_item_delete'),
+    path('order_item/', views.OrderItemListView.as_view(), name='order_item_list'),
+    path('order_item/create/', views.OrderItemCreateView.as_view(), name='order_item_create'),
+    path('order_item/<int:order_item_id>/update/', views.OrderItemUpdateView.as_view(), name='order_item_update'),
+    path('order_item/<int:order_item_id>/delete/', views.OrderItemDeleteView.as_view(), name='order_item_delete'),
 
-
-
-
-    
    
 
 ]
