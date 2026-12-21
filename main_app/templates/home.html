@@ -1,4 +1,34 @@
 {% extends 'base.html' %}
 {% block content %}
     <h1>Homepage</h1>
+    <nav>
+  <a href="{% url 'home' %}">Home</a> |
+  <a href="{% url 'product_list' %}">Products</a> |
+  <a href="{% url 'cart_list' %}">Cart</a> |
+  <a href="{% url 'order_list' %}">Orders</a>
+</nav>
+
+<hr>
+
+<h1>Welcome to Our Store</h1>
+<p>Browse our products, add them to your cart, and place your order.</p>
+<a href="{% url 'product_list' %}">Shop now</a>
+
+<hr>
+
+<h2>Featured Products</h2>
+
+{% for product in featured_products %}
+  <div>
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" width="150">
+    {% endif %}
+    <h3>{{ product.name }}</h3>
+    <p>${{ product.price }}</p>
+    <a href="{% url 'product_detail' id=product.id %}">View</a>
+  </div>
+  <hr>
+{% empty %}
+  <p>No products yet. <a href="{% url 'product_create' %}">Add the first one</a>.</p>
+{% endfor %}
 {% endblock %}
