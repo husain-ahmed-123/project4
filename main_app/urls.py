@@ -31,6 +31,7 @@ urlpatterns = [
     path('order_item/create/', views.OrderItemCreateView.as_view(), name='order_item_create'),
     path('order_item/<int:order_item_id>/update/', views.OrderItemUpdateView.as_view(), name='order_item_update'),
     path('order_item/<int:order_item_id>/delete/', views.OrderItemDeleteView.as_view(), name='order_item_delete'),
+    path('products/<int:id>/add-to-cart/', views.add_to_cart, name='add_to_cart'),
 
    
 

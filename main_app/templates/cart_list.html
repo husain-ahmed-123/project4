@@ -1,0 +1,38 @@
+<nav>
+  <a href="{% url 'home' %}">Home</a> |
+  <a href="{% url 'product_list' %}">Products</a> |
+  <a href="{% url 'cart_list' %}">Cart</a> |
+  <a href="{% url 'order_list' %}">Orders</a>
+</nav>
+
+<hr>
+
+<h1>Carts</h1>
+<a href="{% url 'cart_create' %}">+ New cart</a>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>ID</th>
+    <th>User</th>
+    <th>Created</th>
+    <th>Items</th>
+    <th>Total</th>
+    <th>Actions</th>
+  </tr>
+  {% for cart in carts %}
+  <tr>
+    <td>{{ cart.id }}</td>
+    <td>{{ cart.user }}</td>
+    <td>{{ cart.created_at }}</td>
+    <td>{{ cart.items.count }}</td>
+    <td>${{ cart.total }}</td>
+    <td>
+      <a href="{% url 'cart_detail' cart_id=cart.id %}">View</a>
+      <a href="{% url 'cart_update' cart_id=cart.id %}">Edit</a>
+      <a href="{% url 'cart_delete' cart_id=cart.id %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="6">No carts yet.</td></tr>
+  {% endfor %}
+</table>

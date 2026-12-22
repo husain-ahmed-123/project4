@@ -16,4 +16,9 @@
     {% csrf_token %}
     <button type="submit">Delete product</button>
 </form>
+<form method="post" action="{% url 'add_to_cart' id=product.id %}">
+  {% csrf_token %}
+  <input type="number" name="quantity" value="1" min="1">
+  <button type="submit">Add to cart</button>
+</form>
 {% endblock content %}

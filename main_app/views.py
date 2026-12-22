@@ -4,6 +4,8 @@ from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
 from .models import OrderItem, CartItem, Cart, Order, Product
 from .forms import ProductForm,OrderForm,CartForm,CartItemForm,OrderItemForm
+from django.shortcuts import get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
 
 
 def home(request):
@@ -34,6 +36,24 @@ def dashboard(request):
 def homepage(request):
     return render(request,'homepage.html')
 
+@login_required
+def add_to_cart(request, id):
+    product = get_object_or_404(Product, id=id)
+    cart, _ = Cart.objects.get_or_create(user=request.user)
+
+    if request.method == 'POST':
+        quantity = int(request.POST.get('quantity', 1))
+
+        item, created = CartItem.objects.get_or_create(
+            cart=cart,
+            product=product,
+            defaults={'quantity': quantity},
+        )
+        if not created:
+            item.quantity += quantity
+            item.save()
+
+    return redirect('cart_detail', cart_id=cart.id)
 
 from django.views.generic import CreateView,UpdateView,DeleteView,ListView,DetailView 
 class ProductCreateView(CreateView):

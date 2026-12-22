@@ -1,0 +1,31 @@
+<nav>
+  <a href="{% url 'home' %}">Home</a> |
+  <a href="{% url 'product_list' %}">Products</a> |
+  <a href="{% url 'cart_list' %}">Cart</a> |
+  <a href="{% url 'order_list' %}">Orders</a>
+</nav>
+
+<hr>
+
+<h1>Cart #{{ cart.id }}</h1>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Subtotal</th>
+  </tr>
+  {% for item in cart.items.all %}
+  <tr>
+    <td>{{ item.product.name }}</td>
+    <td>${{ item.product.price }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>${{ item.subtotal }}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">This cart is empty.</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Total: ${{ cart.total }}</h3>
