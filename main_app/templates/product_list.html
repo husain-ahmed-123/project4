@@ -1,44 +1,48 @@
 {% extends 'base.html' %}
-{% block title %}Products | Store{% endblock %}
+{% block title %}Devices | DeviceHub{% endblock %}
 {% block content %}
 
-<h1>Products</h1>
+<div class="catalog-heading">
+  <div>
+    <p class="eyebrow">Find your next upgrade</p>
+    <h1>Explore devices</h1>
+    <p>Browse electronics and everyday tech picked to keep you connected.</p>
+  </div>
+  {% if user.is_staff %}
+    <a class="button button-dark" href="{% url 'product_create' %}">＋ New product</a>
+  {% endif %}
+</div>
 
-{% if user.is_staff %}
-  <a href="{% url 'product_create' %}">+ New product</a>
-{% endif %}
-
-<table border="1" cellpadding="6">
-  <tr>
-    <th>Image</th>
-    <th>Name</th>
-    <th>Category</th>
-    <th>Price</th>
-    <th>Stock</th>
-    <th>Actions</th>
-  </tr>
+<div class="product-grid">
   {% for product in products %}
-  <tr>
-    <td>
-      {% if product.image %}
-        <img src="{{ product.image.url }}" alt="{{ product.name }}" width="80">
-      {% endif %}
-    </td>
-    <td>{{ product.name }}</td>
-    <td>{{ product.category }}</td>
-    <td>${{ product.price }}</td>
-    <td>{% if product.stock > 0 %}{{ product.stock }}{% else %}Out of stock{% endif %}</td>
-    <td>
-      <a href="{% url 'product_detail' id=product.id %}">View</a>
-      {% if user.is_staff %}
-        <a href="{% url 'product_update' id=product.id %}">Edit</a>
-        <a href="{% url 'product_delete' id=product.id %}">Delete</a>
-      {% endif %}
-    </td>
-  </tr>
+    <article class="product-card">
+      <a href="{% url 'product_detail' id=product.id %}" aria-label="View {{ product.name }}">
+        <div class="product-art">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+            <span class="product-art-mark" aria-hidden="true">DH</span>
+          {% endif %}
+        </div>
+      </a>
+      <div class="product-copy">
+        <p class="product-category">{{ product.category|default:"Featured device" }}</p>
+        <h3>{{ product.name }}</h3>
+        <div class="product-meta">
+          <span class="product-price">${{ product.price }}</span>
+          <a class="product-arrow" href="{% url 'product_detail' id=product.id %}" aria-label="View {{ product.name }}">↗</a>
+        </div>
+        <p class="product-category">{% if product.stock > 0 %}{{ product.stock }} in stock{% else %}Out of stock{% endif %}</p>
+        {% if user.is_staff %}
+          <a href="{% url 'product_update' id=product.id %}">Edit</a>
+          <span aria-hidden="true"> · </span>
+          <a href="{% url 'product_delete' id=product.id %}">Delete</a>
+        {% endif %}
+      </div>
+    </article>
   {% empty %}
-  <tr><td colspan="6">No products yet.</td></tr>
+    <p class="empty-state">No devices listed yet. Check back soon for the latest additions.</p>
   {% endfor %}
-</table>
+</div>
 
 {% endblock %}

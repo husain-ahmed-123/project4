@@ -1,40 +1,44 @@
 {% extends 'base.html' %}
-{% block title %}{{ product.name }} | Store{% endblock %}
+{% block title %}{{ product.name }} | DeviceHub{% endblock %}
 {% block content %}
 
-<h1>{{ product.name }}</h1>
-
-{% if product.image %}
-  <img src="{{ product.image.url }}" alt="{{ product.name }}" width="250">
-{% endif %}
-
-<p>{{ product.description }}</p>
-<p>Category: {{ product.category }}</p>
-<p>Price: ${{ product.price }}</p>
-<p>
-  {% if product.stock > 0 %}
-    In stock: {{ product.stock }}
-  {% else %}
-    Out of stock
-  {% endif %}
-</p>
-
-{% if product.stock > 0 %}
-  {% if user.is_authenticated %}
-    <form method="post" action="{% url 'add_to_cart' id=product.id %}">
-      {% csrf_token %}
-      <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
-      <button type="submit">Add to cart</button>
-    </form>
-  {% else %}
-    <p><a href="{% url 'login' %}">Log in</a> to add this to your cart.</p>
-  {% endif %}
-{% endif %}
-
-{% if user.is_staff %}
-  <a href="{% url 'product_update' id=product.id %}">Edit</a>
-  <a href="{% url 'product_delete' id=product.id %}">Delete</a>
-{% endif %}
-<a href="{% url 'product_list' %}">Back to products</a>
+<section class="detail-layout">
+  <div class="detail-art">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% else %}
+      <span class="product-art-mark" aria-hidden="true">DH</span>
+    {% endif %}
+  </div>
+  <div class="detail-info">
+    <p class="eyebrow">{{ product.category|default:"Featured device" }}</p>
+    <h1>{{ product.name }}</h1>
+    <p>{{ product.description }}</p>
+    <p class="detail-price">${{ product.price }}</p>
+    {% if product.stock > 0 %}
+      <span class="stock-note">✳ In stock · {{ product.stock }} available</span>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'add_to_cart' id=product.id %}">
+          {% csrf_token %}
+          <p>
+            <label for="quantity">Quantity</label>
+            <input id="quantity" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+          </p>
+          <button type="submit">Add to cart ↗</button>
+        </form>
+      {% else %}
+        <p><a class="button" href="{% url 'login' %}">Log in to add to cart ↗</a></p>
+      {% endif %}
+    {% else %}
+      <span class="stock-note">Currently out of stock</span>
+    {% endif %}
+    <p><a href="{% url 'product_list' %}">← Back to all devices</a></p>
+    {% if user.is_staff %}
+      <a href="{% url 'product_update' id=product.id %}">Edit</a>
+      <span aria-hidden="true"> · </span>
+      <a href="{% url 'product_delete' id=product.id %}">Delete</a>
+    {% endif %}
+  </div>
+</section>
 
 {% endblock %}

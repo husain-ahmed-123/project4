@@ -6,7 +6,6 @@ from django.views.generic import (
 )
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-
 from .models import Product, Order, OrderItem, Cart, CartItem
 from .forms import ProductForm, OrderForm, CartForm, CartItemForm, OrderItemForm
 
