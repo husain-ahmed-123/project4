@@ -11,7 +11,7 @@ from .models import Product, Order, OrderItem, Cart, CartItem
 from .forms import ProductForm, OrderForm, CartForm, CartItemForm, OrderItemForm
 
 
-# ---------- Mixins ----------
+
 class OwnerRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
     """Only business owners (is_staff) can use the view."""
     def test_func(self):
@@ -27,7 +27,6 @@ class OwnRecordsMixin:
         return queryset.filter(user=self.request.user)
 
 
-# ---------- Home and signup ----------
 class HomeView(TemplateView):
     template_name = 'home.html'
 
@@ -43,7 +42,7 @@ class SignupView(CreateView):
     success_url = '/login/'
 
 
-# ---------- Product CRUD (public browsing, owner-only changes) ----------
+
 class ProductCreateView(OwnerRequiredMixin, CreateView):
     model = Product
     template_name = 'product_form.html'
@@ -79,7 +78,7 @@ class ProductDeleteView(OwnerRequiredMixin, DeleteView):
     pk_url_kwarg = 'id'
 
 
-# ---------- Add to cart and checkout (customers) ----------
+
 class AddToCartView(LoginRequiredMixin, View):
     def post(self, request, id):
         product = get_object_or_404(Product, id=id)
@@ -125,7 +124,7 @@ class CheckoutView(LoginRequiredMixin, TemplateView):
         if not items.exists():
             return redirect('cart_detail', cart_id=cart.id)
 
-        # make sure everything is still in stock
+     
         for item in items:
             if item.quantity > item.product.stock:
                 error = f"Not enough stock for {item.product.name} (only {item.product.stock} left)."
@@ -147,7 +146,7 @@ class CheckoutView(LoginRequiredMixin, TemplateView):
         return redirect('order_detail', order_id=order.id)
 
 
-# ---------- Order CRUD (customers see their own, owners manage all) ----------
+
 class OrderCreateView(OwnerRequiredMixin, CreateView):
     model = Order
     template_name = 'order_form.html'
@@ -183,7 +182,7 @@ class OrderDeleteView(OwnerRequiredMixin, DeleteView):
     pk_url_kwarg = 'order_id'
 
 
-# ---------- Cart CRUD (customers see their own, owners manage all) ----------
+
 class CartCreateView(OwnerRequiredMixin, CreateView):
     model = Cart
     template_name = 'cart_form.html'
@@ -219,7 +218,7 @@ class CartDeleteView(OwnerRequiredMixin, DeleteView):
     pk_url_kwarg = 'cart_id'
 
 
-# ---------- CartItem CRUD (owner only) ----------
+
 class CartItemCreateView(OwnerRequiredMixin, CreateView):
     model = CartItem
     template_name = 'cart_item_form.html'
@@ -248,7 +247,7 @@ class CartItemDeleteView(OwnerRequiredMixin, DeleteView):
     pk_url_kwarg = 'cart_item_id'
 
 
-# ---------- OrderItem CRUD (owner only) ----------
+
 class OrderItemCreateView(OwnerRequiredMixin, CreateView):
     model = OrderItem
     template_name = 'order_item_form.html'
