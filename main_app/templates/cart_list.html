@@ -1,14 +1,12 @@
-<nav>
-  <a href="{% url 'home' %}">Home</a> |
-  <a href="{% url 'product_list' %}">Products</a> |
-  <a href="{% url 'cart_list' %}">Cart</a> |
-  <a href="{% url 'order_list' %}">Orders</a>
-</nav>
-
-<hr>
+{% extends 'base.html' %}
+{% block title %}Carts | Store{% endblock %}
+{% block content %}
 
 <h1>Carts</h1>
-<a href="{% url 'cart_create' %}">+ New cart</a>
+
+{% if user.is_staff %}
+  <a href="{% url 'cart_create' %}">+ New cart</a>
+{% endif %}
 
 <table border="1" cellpadding="6">
   <tr>
@@ -28,11 +26,15 @@
     <td>${{ cart.total }}</td>
     <td>
       <a href="{% url 'cart_detail' cart_id=cart.id %}">View</a>
-      <a href="{% url 'cart_update' cart_id=cart.id %}">Edit</a>
-      <a href="{% url 'cart_delete' cart_id=cart.id %}">Delete</a>
+      {% if user.is_staff %}
+        <a href="{% url 'cart_update' cart_id=cart.id %}">Edit</a>
+        <a href="{% url 'cart_delete' cart_id=cart.id %}">Delete</a>
+      {% endif %}
     </td>
   </tr>
   {% empty %}
-  <tr><td colspan="6">No carts yet.</td></tr>
+  <tr><td colspan="6">No carts yet. Add a product to create yours.</td></tr>
   {% endfor %}
 </table>
+
+{% endblock %}

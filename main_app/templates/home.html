@@ -1,14 +1,6 @@
 {% extends 'base.html' %}
+{% block title %}Home | Store{% endblock %}
 {% block content %}
-    <h1>Homepage</h1>
-    <nav>
-  <a href="{% url 'home' %}">Home</a> |
-  <a href="{% url 'product_list' %}">Products</a> |
-  <a href="{% url 'cart_list' %}">Cart</a> |
-  <a href="{% url 'order_list' %}">Orders</a>
-</nav>
-
-<hr>
 
 <h1>Welcome to Our Store</h1>
 <p>Browse our products, add them to your cart, and place your order.</p>
@@ -29,6 +21,10 @@
   </div>
   <hr>
 {% empty %}
-  <p>No products yet. <a href="{% url 'product_create' %}">Add the first one</a>.</p>
+  <p>No products yet.</p>
+  {% if user.is_staff %}
+    <a href="{% url 'product_create' %}">Add the first one</a>
+  {% endif %}
 {% endfor %}
+
 {% endblock %}

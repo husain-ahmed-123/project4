@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Order item | Store{% endblock %}
+{% block content %}
+
+<h1>Order item</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'order_item_list' %}">Back to order items</a>
+
+{% endblock %}

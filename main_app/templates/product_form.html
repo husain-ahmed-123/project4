@@ -1,12 +1,15 @@
-{% extends "base.html" %}
-
+{% extends 'base.html' %}
+{% block title %}Product | Store{% endblock %}
 {% block content %}
-<h1>{{ form.instance.pk|yesno:"Edit,Create" }} product</h1>
+
+<h1>Product</h1>
 
 <form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">{{ form.instance.pk|yesno:"Update,Create" }} product</button>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
 </form>
 
-{% endblock content %}
+<a href="{% url 'product_list' %}">Back to products</a>
+
+{% endblock %}

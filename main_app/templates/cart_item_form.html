@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Cart item | Store{% endblock %}
+{% block content %}
+
+<h1>Cart item</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>
+
+<a href="{% url 'cart_item_list' %}">Back to cart items</a>
+
+{% endblock %}

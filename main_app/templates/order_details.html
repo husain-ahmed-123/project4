@@ -1,7 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} | Store{% endblock %}
+{% block content %}
+
 <h1>Order #{{ order.id }}</h1>
+<p>Customer: {{ order.user }}</p>
+<p>Status: {{ order.get_status_display }}</p>
+<p>Date: {{ order.order_date }}</p>
 
-<p>{{ order }}</p>
+<table border="1" cellpadding="6">
+  <tr>
+    <th>Product</th>
+    <th>Unit price</th>
+    <th>Quantity</th>
+    <th>Subtotal</th>
+  </tr>
+  {% for item in order.items.all %}
+  <tr>
+    <td>{{ item.product.name }}</td>
+    <td>${{ item.unit_price }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>${{ item.subtotal }}</td>
+  </tr>
+  {% endfor %}
+</table>
 
-<a href="{% url 'order_update' order_id=order.id %}">Edit</a>
-<a href="{% url 'order_delete' order_id=order.id %}">Delete</a>
+<h3>Total: ${{ order.total_price }}</h3>
+
+{% if user.is_staff %}
+  <a href="{% url 'order_update' order_id=order.id %}">Edit</a>
+  <a href="{% url 'order_delete' order_id=order.id %}">Delete</a>
+{% endif %}
 <a href="{% url 'order_list' %}">Back to orders</a>
+
+{% endblock %}

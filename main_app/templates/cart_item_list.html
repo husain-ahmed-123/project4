@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Cart items | Store{% endblock %}
+{% block content %}
+
+<h1>Cart items</h1>
+<a href="{% url 'cart_item_create' %}">+ New cart item</a>
+
+<table border="1" cellpadding="6">
+  <tr>
+    <th>ID</th>
+    <th>Cart</th>
+    <th>Product</th>
+    <th>Quantity</th>
+    <th>Actions</th>
+  </tr>
+  {% for item in cart_items %}
+  <tr>
+    <td>{{ item.id }}</td>
+    <td>{{ item.cart }}</td>
+    <td>{{ item.product }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>
+      <a href="{% url 'cart_item_update' cart_item_id=item.id %}">Edit</a>
+      <a href="{% url 'cart_item_delete' cart_item_id=item.id %}">Delete</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">No cart items yet.</td></tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

@@ -1,25 +1,40 @@
-{% extends "base.html" %}
-
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | Store{% endblock %}
 {% block content %}
-<h1>Product Details</h1>
 
-<p>Name: {{ product.name }}</p>
-<p>Description: {{ product.description }}</p>
-<p>Price: {{ product.price }}</p>
+<h1>{{ product.name }}</h1>
+
+{% if product.image %}
+  <img src="{{ product.image.url }}" alt="{{ product.name }}" width="250">
+{% endif %}
+
+<p>{{ product.description }}</p>
 <p>Category: {{ product.category }}</p>
-<p>Image: {{ product.image }}</p>
-<img src="/media/{{ product.image }}" alt="pic">
-<p>Stock: {{ product.stock }}</p>
+<p>Price: ${{ product.price }}</p>
+<p>
+  {% if product.stock > 0 %}
+    In stock: {{ product.stock }}
+  {% else %}
+    Out of stock
+  {% endif %}
+</p>
 
-<a href="{% url 'product_edit' product.id %}">Edit product</a>
+{% if product.stock > 0 %}
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'add_to_cart' id=product.id %}">
+      {% csrf_token %}
+      <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+      <button type="submit">Add to cart</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'login' %}">Log in</a> to add this to your cart.</p>
+  {% endif %}
+{% endif %}
 
-<form action="{% url 'product_delete' product.id %}" method="POST">
-    {% csrf_token %}
-    <button type="submit">Delete product</button>
-</form>
-<form method="post" action="{% url 'add_to_cart' id=product.id %}">
-  {% csrf_token %}
-  <input type="number" name="quantity" value="1" min="1">
-  <button type="submit">Add to cart</button>
-</form>
-{% endblock content %}
+{% if user.is_staff %}
+  <a href="{% url 'product_update' id=product.id %}">Edit</a>
+  <a href="{% url 'product_delete' id=product.id %}">Delete</a>
+{% endif %}
+<a href="{% url 'product_list' %}">Back to products</a>
+
+{% endblock %}

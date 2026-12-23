@@ -1,4 +1,8 @@
-<h1>Delete order #{{ order.id }}?</h1>
+{% extends 'base.html' %}
+{% block title %}Delete order | Store{% endblock %}
+{% block content %}
+
+<h1>Delete order #{{ object.id }}?</h1>
 
 <form method="post">
   {% csrf_token %}
@@ -6,3 +10,5 @@
   <button type="submit">Yes, delete</button>
   <a href="{% url 'order_list' %}">Cancel</a>
 </form>
+
+{% endblock %}
