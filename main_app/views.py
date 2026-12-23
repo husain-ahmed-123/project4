@@ -6,6 +6,10 @@ from .models import OrderItem, CartItem, Cart, Order, Product
 from .forms import ProductForm,OrderForm,CartForm,CartItemForm,OrderItemForm
 from django.shortcuts import get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
+from django.views import View
+from django.views.generic import TemplateView
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 
 def home(request):
@@ -54,6 +58,70 @@ def add_to_cart(request, id):
             item.save()
 
     return redirect('cart_detail', cart_id=cart.id)
+
+class CheckoutView(LoginRequiredMixin, TemplateView):
+    template_name = 'checkout.html'
+
+    def get_cart(self):
+        cart, _ = Cart.objects.get_or_create(user=self.request.user)
+        return cart
+
+    def get(self, request, *args, **kwargs):
+        cart = self.get_cart()
+        if not cart.items.exists():
+            return redirect('cart_detail', cart_id=cart.id)
+        return super().get(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        cart = self.get_cart()
+        context['cart'] = cart
+        context['items'] = cart.items.select_related('product')
+        return context
+
+    def post(self, request, *args, **kwargs):
+        cart = self.get_cart()
+        items = cart.items.select_related('product')
+
+        if not items.exists():
+            return redirect('cart_detail', cart_id=cart.id)
+
+        # make sure everything is still in stock
+        for item in items:
+            if item.quantity > item.product.stock:
+                error = f"Not enough stock for {item.product.name} (only {item.product.stock} left)."
+                return self.render_to_response(self.get_context_data(error=error))
+
+        with transaction.atomic():
+            order = Order.objects.create(user=request.user, total_price=cart.total)
+            for item in items:
+                OrderItem.objects.create(
+                    order=order,
+                    product=item.product,
+                    quantity=item.quantity,
+                    unit_price=item.product.price,
+                )
+                item.product.stock -= item.quantity
+                item.product.save()
+            cart.items.all().delete()
+
+        return redirect('order_detail', order_id=order.id)
+class AddToCartView(LoginRequiredMixin, View):
+    def post(self, request, id):
+        product = get_object_or_404(Product, id=id)
+        cart, _ = Cart.objects.get_or_create(user=request.user)
+        quantity = int(request.POST.get('quantity', 1))
+
+        item, created = CartItem.objects.get_or_create(
+            cart=cart,
+            product=product,
+            defaults={'quantity': quantity},
+        )
+        if not created:
+            item.quantity += quantity
+            item.save()
+
+        return redirect('cart_detail', cart_id=cart.id)
 
 from django.views.generic import CreateView,UpdateView,DeleteView,ListView,DetailView 
 class ProductCreateView(CreateView):
